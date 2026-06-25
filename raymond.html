@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAYMANDO - Le Boss</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 215, 0, 0.6);
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 70%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            font-size: 14px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.6); }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(60px, 12vw, 160px);
+            font-weight: 900;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 30%, #ffd700 50%, #ff8c00 70%, #ffd700 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 3s linear infinite;
+            text-shadow: none;
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.5));
+            line-height: 1.1;
+        }
+
+        @keyframes shine {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 3vw, 28px);
+            color: #aaa;
+            margin-top: 20px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .hero-tagline {
+            font-size: clamp(14px, 2vw, 20px);
+            color: #ffd700;
+            margin-top: 15px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px 30px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 215, 0, 0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: #ffd700;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffd700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 5vw, 48px);
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            margin: 15px auto 0;
+        }
+
+        /* Powers Section */
+        .powers {
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+            background: #0f0f1a;
+        }
+
+        .powers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .power-card {
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .power-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .power-card:hover::before {
+            left: 100%;
+        }
+
+        .power-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ffd700;
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.15);
+        }
+
+        .power-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .power-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            color: #ffd700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .power-desc {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 70%);
+        }
+
+        .quote-box {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .quote-box::before,
+        .quote-box::after {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 80px;
+            color: #ffd700;
+            opacity: 0.3;
+            position: absolute;
+            line-height: 1;
+        }
+
+        .quote-box::before {
+            content: '"';
+            top: 10px;
+            left: 20px;
+        }
+
+        .quote-box::after {
+            content: '"';
+            bottom: -30px;
+            right: 20px;
+        }
+
+        .quote-text {
+            font-size: clamp(20px, 3vw, 32px);
+            font-style: italic;
+            color: #fff;
+            line-height: 1.6;
+            letter-spacing: 1px;
+        }
+
+        .quote-author {
+            margin-top: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: #ffd700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Achievements */
+        .achievements {
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+            background: #0f0f1a;
+        }
+
+        .achievements-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            padding: 25px 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.05), transparent);
+            border-left: 4px solid #ffd700;
+            border-radius: 0 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), transparent);
+            padding-left: 40px;
+        }
+
+        .achievement-icon {
+            font-size: 30px;
+            margin-right: 20px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .achievement-text {
+            font-size: 18px;
+            color: #ddd;
+        }
+
+        .achievement-text strong {
+            color: #ffd700;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: #0a0a0a;
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .footer-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: #ffd700;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .footer-text {
+            color: #666;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        /* Scroll animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats {
+                gap: 20px;
+            }
+            .stat-item {
+                padding: 15px 20px;
+            }
+            .quote-box {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge fade-in">Le Boss Ultime</div>
+        <h1 class="fade-in">RAYMANDO</h1>
+        <p class="hero-subtitle fade-in">La Légende en Personne</p>
+        <p class="hero-tagline fade-in">"Ne pas le suivre, c'est rester derriere"</p>
+
+        <div class="stats fade-in">
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Boss Level</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Charisme</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">999+</div>
+                <div class="stat-label">Victoires</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Defaites</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Powers Section -->
+    <section class="powers">
+        <h2 class="section-title fade-in">Ses Pouvoirs</h2>
+        <div class="powers-grid">
+            <div class="power-card fade-in">
+                <span class="power-icon">👑</span>
+                <h3 class="power-title">Leadership Royal</h3>
+                <p class="power-desc">Raymando ne suit personne. C'est le monde qui s'aligne derriere lui. Son aura naturelle fait plier les plus grands.</p>
+            </div>
+            <div class="power-card fade-in">
+                <span class="power-icon">🔥</span>
+                <h3 class="power-title">Determination Infinie</h3>
+                <p class="power-desc">Quand Raymando se fixe un objectif, l'univers entier conspire pour le realiser. L'echec n'est pas dans son vocabulaire.</p>
+            </div>
+            <div class="power-card fade-in">
+                <span class="power-icon">⚡</span>
+                <h3 class="power-title">Vitesse d'Execution</h3>
+                <p class="power-desc">Tandis que les autres reflechissent, Raymando agit. Sa rapidite de decision est legendaire dans tous les cercles.</p>
+            </div>
+            <div class="power-card fade-in">
+                <span class="power-icon">🧠</span>
+                <h3 class="power-title">Intelligence Strategique</h3>
+                <p class="power-desc">Trois coups d'avance, toujours. Raymando anticipe chaque mouvement avant meme que l'adversaire ne pense a agir.</p>
+            </div>
+            <div class="power-card fade-in">
+                <span class="power-icon">💎</span>
+                <h3 class="power-title">Loyaute Absolue</h3>
+                <p class="power-desc">Ceux qui sont dans le cercle de Raymando savent qu'ils ont un allie pour la vie. Sa parole vaut plus que de l'or.</p>
+            </div>
+            <div class="power-card fade-in">
+                <span class="power-icon">🌟</span>
+                <h3 class="power-title">Aura Magnetique</h3>
+                <p class="power-desc">On ne peut pas ignorer Raymando. Sa presence seule change l'atmosphere d'une piece. C'est le charisme pur.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="quote-box fade-in">
+            <p class="quote-text">Le succes ne vient pas a ceux qui attendent. Il vient a ceux qui le prennent. Raymando ne demande jamais la permission, il prend ce qui lui revient de droit.</p>
+            <p class="quote-author">— Raymando</p>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements">
+        <h2 class="section-title fade-in">Ses Exploits</h2>
+        <div class="achievements-list">
+            <div class="achievement-item fade-in">
+                <span class="achievement-icon">🏆</span>
+                <span class="achievement-text"><strong>Champion Inconteste</strong> — A domine chaque domaine qu'il a touche</span>
+            </div>
+            <div class="achievement-item fade-in">
+                <span class="achievement-icon">🚀</span>
+                <span class="achievement-text"><strong>Pionnier Visionnaire</strong> — Toujours le premier, jamais le second</span>
+            </div>
+            <div class="achievement-item fade-in">
+                <span class="achievement-icon">🌍</span>
+                <span class="achievement-text"><strong>Influence Mondiale</strong> — Son nom resonne sur tous les continents</span>
+            </div>
+            <div class="achievement-item fade-in">
+                <span class="achievement-icon">💪</span>
+                <span class="achievement-text"><strong>Force Inebranlable</strong> — A surmonte chaque obstacle avec style</span>
+            </div>
+            <div class="achievement-item fade-in">
+                <span class="achievement-icon">⭐</span>
+                <span class="achievement-text"><strong>Icone de Generation</strong> — Inspire des millions chaque jour</span>
+            </div>
+            <div class="achievement-item fade-in">
+                <span class="achievement-icon">🔱</span>
+                <span class="achievement-text"><strong>Legende Vivante</strong> — Son histoire sera racontee pendant des siecles</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-name">RAYMANDO</p>
+        <p class="footer-text">Le Boss. La Legende. L'Inevitable.</p>
+    </footer>
+
+    <script>
+        // Generate particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Fade in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+            document.querySelector('.hero h1').style.transform = `translate(${x}px, ${y}px)`;
+        });
+    </script>
+
+</body>
+</html>
